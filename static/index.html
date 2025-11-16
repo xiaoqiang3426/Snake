@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇大战 - 实时战场</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 贪吃蛇大战 - 实时战场</h1>
+            <div class="game-info">
+                <span class="info-item">回合: <span id="round">0</span></span>
+                <span class="info-item">玩家: <span id="players">0</span></span>
+                <span class="info-item">存活: <span id="alive">0</span></span>
+                <span class="info-item">道具: <span id="props">0</span></span>
+                <span class="info-item" id="snake-location" style="background: #ff4444; color: white; display: none;">
+                    🐍 蛇位置: <span id="snake-pos">-</span>
+                </span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="game-area">
+                <canvas id="gameCanvas"></canvas>
+            </div>
+
+            <div class="side-panel">
+                <div class="panel">
+                    <h2>🏆 排行榜</h2>
+                    <div id="leaderboard" class="leaderboard"></div>
+                </div>
+                
+                <div class="panel">
+                    <h2>🎁 道具说明</h2>
+                    <div class="prop-legend">
+                        <div class="legend-item">
+                            <div class="prop-color" style="background: linear-gradient(135deg, #FF4444 0%, #FF6B6B 100%);"></div>
+                            <span>分值 2 点（红色）</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="prop-color" style="background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%);"></div>
+                            <span>分值 4 点（橙色）</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="prop-color" style="background: linear-gradient(135deg, #FFD700 0%, #FFED4E 100%);"></div>
+                            <span>分值 6 点（黄色）</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="prop-color" style="background: linear-gradient(135deg, #32CD32 0%, #7FFF00 100%);"></div>
+                            <span>分值 8 点（绿色）</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="prop-color" style="background: linear-gradient(135deg, #1E90FF 0%, #4169E1 100%);"></div>
+                            <span>分值 10 点（蓝色）</span>
+                        </div>
+                    </div>
+                    <div class="prop-info">
+                        <p>💡 每获得 2 分，身体增长 1 节</p>
+                        <p>📍 每 200 回合刷新道具</p>
+                        <p>🎯 道具数量：动态调整</p>
+                        <p style="font-size: 0.85em; color: #888;">
+                            • 玩家 ≤10 名：固定 50 个<br>
+                            • 玩家 >10 名：玩家数 × 5
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h2>📖 游戏规则</h2>
+                    <div class="rules-content">
+                        <div class="rule-section">
+                            <h3>⏱️ 回合机制</h3>
+                            <p>• 每回合 300 毫秒</p>
+                            <p>• 操作下一回合生效</p>
+                        </div>
+                        
+                        <div class="rule-section">
+                            <h3>🎯 得分规则</h3>
+                            <p>• 吃道具获得积分（2/4/6/8/10分）</p>
+                            <p>• 消灭对手获得其 10% 分数</p>
+                            <p>• 每获得 2 分，身体增长 1 节</p>
+                        </div>
+                        
+                        <div class="rule-section">
+                            <h3>💀 死亡规则</h3>
+                            <p>• 死亡损失当前分数的 10%</p>
+                            <p>• 撞墙死亡</p>
+                            <p>• 撞到自己或其他蛇身体死亡</p>
+                            <p>• 头部相撞时，短蛇死亡</p>
+                        </div>
+                        
+                        <div class="rule-section">
+                            <h3>🔄 复活规则</h3>
+                            <p>• 死亡后 200 回合自动复活</p>
+                            <p>• 复活地点为安全随机位置</p>
+                            <p>• 复活后初始长度 5 节</p>
+                        </div>
+                        
+                        <div class="rule-section">
+                            <h3>🗺️ 地图规则</h3>
+                            <p>• 地图大小：300 × 300 格</p>
+                            <p>• 道具每 200 回合刷新一次</p>
+                            <p>• 道具不会重叠</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/game-renderer.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
+

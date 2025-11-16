@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>调试页面 - 查看蛇的位置</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #000;
+            color: #0f0;
+        }
+        .alive { 
+            background: #0f0; 
+            color: #000; 
+            padding: 10px; 
+            margin: 10px 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .dead { 
+            background: #f00; 
+            color: #fff; 
+            padding: 10px; 
+            margin: 10px 0;
+        }
+        #canvas {
+            border: 2px solid #0f0;
+            background: #111;
+            image-rendering: pixelated;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐍 实时蛇位置调试</h1>
+    <div id="info"></div>
+    <hr>
+    <canvas id="canvas" width="600" height="600"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const infoDiv = document.getElementById('info');
+        
+        async function update() {
+            try {
+                const response = await fetch('/battle/observer/battlefield');
+                const data = await response.json();
+                
+                // 清空
+                ctx.fillStyle = '#111';
+                ctx.fillRect(0, 0, 600, 600);
+                
+                let html = `<div>回合: ${data.round_num}</div>`;
+                
+                // 显示所有蛇
+                data.snakes.forEach(snake => {
+                    if (snake.status === 1 && snake.body && snake.body.length > 0) {
+                        const head = snake.body[0];
+                        html += `<div class="alive">✅ 蛇${snake.player_id} 存活！位置(${head.x}, ${head.y}) 长度${snake.length}</div>`;
+                        
+                        // 在Canvas上画蛇（放大2倍）
+                        const scale = 600 / 300;
+                        
+                        // 画身体
+                        ctx.fillStyle = '#0f0';
+                        snake.body.forEach((segment, i) => {
+                            const x = segment.x * scale;
+                            const y = segment.y * scale;
+                            ctx.fillRect(x, y, scale, scale);
+                        });
+                        
+                        // 画头部（红色）
+                        ctx.fillStyle = '#f00';
+                        const hx = head.x * scale;
+                        const hy = head.y * scale;
+                        ctx.fillRect(hx, hy, scale, scale);
+                        
+                        // 画超大红圈
+                        ctx.strokeStyle = '#ff0000';
+                        ctx.lineWidth = 5;
+                        for (let i = 1; i <= 5; i++) {
+                            ctx.beginPath();
+                            ctx.arc(hx + scale/2, hy + scale/2, scale * i * 3, 0, Math.PI * 2);
+                            ctx.stroke();
+                        }
+                        
+                        // 画文字
+                        ctx.fillStyle = '#fff';
+                        ctx.font = '20px Arial';
+                        ctx.fillText(`蛇${snake.player_id}`, hx + scale * 2, hy);
+                        
+                    } else {
+                        html += `<div class="dead">💀 蛇${snake.player_id} 死亡</div>`;
+                    }
+                });
+                
+                // 画道具
+                ctx.fillStyle = '#ff0';
+                data.props.forEach(prop => {
+                    const scale = 600 / 300;
+                    const x = prop.coordinate.x * scale;
+                    const y = prop.coordinate.y * scale;
+                    ctx.fillRect(x, y, scale * 0.5, scale * 0.5);
+                });
+                
+                infoDiv.innerHTML = html;
+                
+            } catch (error) {
+                infoDiv.innerHTML = `<div class="dead">错误: ${error.message}</div>`;
+            }
+        }
+        
+        // 每300ms更新一次
+        setInterval(update, 300);
+        update();
+    </script>
+</body>
+</html>
+
+

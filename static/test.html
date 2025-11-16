@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .test-box {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 { color: #667eea; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover { opacity: 0.9; }
+        #result { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h1>🧪 贪吃蛇服务器测试</h1>
+        
+        <div class="status success">
+            ✅ 静态文件加载成功！
+        </div>
+        
+        <h2>测试API</h2>
+        <button onclick="testAPI()">测试观察者API</button>
+        <button onclick="testStatus()">测试状态API</button>
+        <button onclick="testLeaderboard()">测试排行榜</button>
+        
+        <div id="result"></div>
+    </div>
+    
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<p>测试中...</p>';
+            
+            try {
+                const response = await fetch('/battle/observer/battlefield');
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <div class="status success">
+                        <h3>✅ 观察者API正常</h3>
+                        <p>回合: ${data.round_num}</p>
+                        <p>地图: ${data.width}x${data.height}</p>
+                        <p>玩家数: ${data.snakes.length}</p>
+                        <p>道具数: ${data.props.length}</p>
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="status error">
+                        <h3>❌ API错误</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function testStatus() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<p>测试中...</p>';
+            
+            try {
+                const response = await fetch('/battle/status');
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <div class="status success">
+                        <h3>✅ 状态API正常</h3>
+                        <p>当前回合: ${data.current_round}</p>
+                        <p>总玩家: ${data.total_players}</p>
+                        <p>存活玩家: ${data.alive_players}</p>
+                        <p>道具数量: ${data.prop_count}</p>
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="status error">
+                        <h3>❌ API错误</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function testLeaderboard() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<p>测试中...</p>';
+            
+            try {
+                const response = await fetch('/battle/leaderboard');
+                const data = await response.json();
+                
+                let html = `<div class="status success"><h3>✅ 排行榜API正常</h3>`;
+                data.forEach((player, i) => {
+                    html += `<p>${i+1}. 玩家${player.player_id} - 得分:${player.score.toFixed(1)} 长度:${player.length} ${player.status}</p>`;
+                });
+                html += `</div>`;
+                
+                result.innerHTML = html;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="status error">
+                        <h3>❌ API错误</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
+
+

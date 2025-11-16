@@ -1,0 +1,21 @@
+{
+  "host": "0.0.0.0",
+  "port": 8000,
+  "map_width": 300,
+  "map_height": 300,
+  "round_interval_ms": 300,
+  "initial_snake_length": 5,
+  "death_score_loss_rate": 0.1,
+  "kill_reward_rate": 0.1,
+  "respawn_rounds": 200,
+  "prop_refresh_interval": 200,
+  "total_props": 50,
+  "prop_ratio": {
+    "2": 4,
+    "4": 2,
+    "6": 2,
+    "8": 1,
+    "10": 1
+  }
+}
+
