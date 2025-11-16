@@ -250,10 +250,10 @@ Snake-AI/
 
 ## 📞 联系方式
 
-- 作者：[你的名字]
-- 邮箱：[your.email@example.com]
+- 作者：[xiaoqiang.rao]
+- 邮箱：[mail.ghost@foxmail.com]
 - 博客：[your-blog.com]
-- GitHub：[@yourusername](https://github.com/yourusername)
+- GitHub：[@xiaoqiang.rao](https://github.com/xiaoqiang3426)
 
 ---
 
